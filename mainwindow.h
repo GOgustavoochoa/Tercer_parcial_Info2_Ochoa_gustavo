@@ -23,11 +23,16 @@ public:
     ~MainWindow();
     //funciones utiles:
     void Guardar_en();
+    double integral_wvector_lim(QVector<double> *x_rec,
+                              QVector<double> *y_rec,
+                              double xmin, double xmax);
+    double linealizar(QVector<double> *x, QVector<double> *y, int n, double x_obj);
 
 public slots:
     void lectura_archivo();
     void ploteo();
     void guardar_prueba();
+    void calculo_energia();
 
 
 private:

@@ -13,6 +13,7 @@
 #include <QtWidgets/QApplication>
 #include <QtWidgets/QGridLayout>
 #include <QtWidgets/QHBoxLayout>
+#include <QtWidgets/QLineEdit>
 #include <QtWidgets/QMainWindow>
 #include <QtWidgets/QMenuBar>
 #include <QtWidgets/QPushButton>
@@ -32,10 +33,17 @@ public:
     QVBoxLayout *verticalLayout_3;
     QVBoxLayout *verticalLayout_4;
     QVBoxLayout *verticalLayout_5;
-    QVBoxLayout *verticalLayout_6;
     QPushButton *boton_read;
     QPushButton *boton_plot;
     QPushButton *boton_guardar;
+    QVBoxLayout *verticalLayout_6;
+    QVBoxLayout *verticalLayout_7;
+    QLineEdit *lineEdit_2;
+    QLineEdit *text_t_min;
+    QLineEdit *lineEdit;
+    QLineEdit *text_t_max;
+    QPushButton *boton_area;
+    QLineEdit *text_energy;
     QVBoxLayout *verticalLayout;
     QCustomPlot *plot_cordx;
     QCustomPlot *plot_cordy;
@@ -62,11 +70,6 @@ public:
         verticalLayout_5 = new QVBoxLayout();
         verticalLayout_5->setSpacing(0);
         verticalLayout_5->setObjectName("verticalLayout_5");
-        verticalLayout_6 = new QVBoxLayout();
-        verticalLayout_6->setObjectName("verticalLayout_6");
-
-        verticalLayout_5->addLayout(verticalLayout_6);
-
         boton_read = new QPushButton(centralwidget);
         boton_read->setObjectName("boton_read");
 
@@ -81,6 +84,49 @@ public:
         boton_guardar->setObjectName("boton_guardar");
 
         verticalLayout_5->addWidget(boton_guardar);
+
+        verticalLayout_6 = new QVBoxLayout();
+        verticalLayout_6->setObjectName("verticalLayout_6");
+        verticalLayout_7 = new QVBoxLayout();
+        verticalLayout_7->setObjectName("verticalLayout_7");
+
+        verticalLayout_6->addLayout(verticalLayout_7);
+
+        lineEdit_2 = new QLineEdit(centralwidget);
+        lineEdit_2->setObjectName("lineEdit_2");
+        lineEdit_2->setEnabled(false);
+
+        verticalLayout_6->addWidget(lineEdit_2);
+
+        text_t_min = new QLineEdit(centralwidget);
+        text_t_min->setObjectName("text_t_min");
+
+        verticalLayout_6->addWidget(text_t_min);
+
+        lineEdit = new QLineEdit(centralwidget);
+        lineEdit->setObjectName("lineEdit");
+        lineEdit->setEnabled(false);
+
+        verticalLayout_6->addWidget(lineEdit);
+
+        text_t_max = new QLineEdit(centralwidget);
+        text_t_max->setObjectName("text_t_max");
+
+        verticalLayout_6->addWidget(text_t_max);
+
+        boton_area = new QPushButton(centralwidget);
+        boton_area->setObjectName("boton_area");
+
+        verticalLayout_6->addWidget(boton_area);
+
+        text_energy = new QLineEdit(centralwidget);
+        text_energy->setObjectName("text_energy");
+        text_energy->setEnabled(false);
+
+        verticalLayout_6->addWidget(text_energy);
+
+
+        verticalLayout_5->addLayout(verticalLayout_6);
 
 
         verticalLayout_4->addLayout(verticalLayout_5);
@@ -137,7 +183,10 @@ public:
 #if QT_CONFIG(shortcut)
         boton_plot->setShortcut(QCoreApplication::translate("MainWindow", "Ctrl+G", nullptr));
 #endif // QT_CONFIG(shortcut)
-        boton_guardar->setText(QCoreApplication::translate("MainWindow", "guardar", nullptr));
+        boton_guardar->setText(QCoreApplication::translate("MainWindow", "Guardar en .txt", nullptr));
+        lineEdit_2->setText(QCoreApplication::translate("MainWindow", "T_Min:", nullptr));
+        lineEdit->setText(QCoreApplication::translate("MainWindow", "T_Max:", nullptr));
+        boton_area->setText(QCoreApplication::translate("MainWindow", "COMPUTE (area)", nullptr));
     } // retranslateUi
 
 };

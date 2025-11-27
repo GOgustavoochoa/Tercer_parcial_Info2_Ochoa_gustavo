@@ -24,7 +24,7 @@ MainWindow::MainWindow(QWidget *parent)
     connect(ui->boton_read, SIGNAL(clicked()), this, SLOT(lectura_archivo()));
     connect(ui->boton_plot, SIGNAL(clicked()), this, SLOT(ploteo()));
     connect(ui->boton_guardar, SIGNAL(clicked()), this, SLOT(guardar_prueba()));
-
+    connect(ui->boton_area, SIGNAL(clicked()), this, SLOT(calculo_energia()));
 }
 
 MainWindow::~MainWindow()
@@ -109,6 +109,73 @@ void MainWindow::Guardar_en(){
     fclose(file_write);
     QMessageBox::information(this,"Aviso","Archivo guardado en: " + nueva_ruta);
 }
+
+double MainWindow::linealizar(QVector<double> *x, QVector<double> *y, int n, double x_obj){
+    if (x_obj < (*x)[0] || x_obj > (*x)[n-1]) {
+        QMessageBox::warning(nullptr, "Error", "El valor solicitado está fuera del dominio.");
+        return NULL;
+    }
+
+    int i=0;
+    for (i = 0; i<n-1; i++) {
+        if (x_obj >= (*x)[i] && x_obj <= (*x)[i+1]){
+            break;
+        }
+    }
+
+    double x1 = (*x)[i];
+    double x2 = (*x)[i+1];
+    double y1 = (*y)[i];
+    double y2 = (*y)[i+1];
+
+    double pendiente = (y2 - y1) / (x2 - x1);
+    double y_lin = y1 + pendiente * (x_obj - x1);
+
+    return y_lin;
+}
+
+double MainWindow::integral_wvector_lim(QVector<double> *x_rec,
+                                        QVector<double> *y_rec,
+                                        double xmin, double xmax){
+
+    int n = x_rec->size();
+
+    //VerificaciOn de dominio
+    if (xmin < (*x_rec)[0] || xmax > (*x_rec)[n-1] || xmin >= xmax) {
+        QMessageBox::warning(nullptr, "Error", "Los límites están fuera del dominio.");
+        return NULL;
+    }
+
+    //Encontrar indices
+    int i_min = 0;
+    while (i_min < n-1 && (*x_rec)[i_min+1] < xmin){
+        i_min++;
+    }
+
+    int i_max = i_min;
+    while (i_max < n-1 && (*x_rec)[i_max] < xmax){
+        i_max++;
+    }
+
+    double y_xmin = linealizar(x_rec, y_rec, n, xmin);
+    double y_xmax = linealizar(x_rec, y_rec, n, xmax);
+
+    //Integral paralelogramo
+
+    double area = 0.0;
+    area += 0.5 * (y_xmin + (*y_rec)[i_min+1]) * ((*x_rec)[i_min+1] - xmin);
+
+    for (int i = i_min+1; i < i_max-1; i++) {
+        double dx = (*x_rec)[i+1] - (*x_rec)[i];
+        area += 0.5 * dx * ((*y_rec)[i] + (*y_rec)[i+1]);
+    }
+
+    area += 0.5 * ( (*y_rec)[i_max-1] + y_xmax ) * (xmax - (*x_rec)[i_max-1]);
+
+    return area;
+}
+
+
 ////////////////
 //slots:
 void MainWindow::lectura_archivo(){
@@ -187,4 +254,13 @@ void MainWindow::ploteo(){
 
 void MainWindow::guardar_prueba(){
     Guardar_en();
+}
+
+void MainWindow::calculo_energia(){
+    //faltaria agregar la verificacion de que esos textox no tengan basura, y que ademas se espere a que ambas funciones esten correctamente leidas
+    double lim_inf = ui->text_t_min->text().toDouble();
+    double lim_sup = ui->text_t_max->text().toDouble();
+    double energia;
+    energia = integral_wvector_lim(&tiempo, &bateria, lim_inf, lim_sup);
+    ui->text_energy->setText(QString::number(energia));
 }

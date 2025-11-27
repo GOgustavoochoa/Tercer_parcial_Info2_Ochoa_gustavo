@@ -30,9 +30,6 @@
              <number>0</number>
             </property>
             <item>
-             <layout class="QVBoxLayout" name="verticalLayout_6"/>
-            </item>
-            <item>
              <widget class="QPushButton" name="boton_read">
               <property name="text">
                <string>Leer archivo</string>
@@ -52,9 +49,56 @@
             <item>
              <widget class="QPushButton" name="boton_guardar">
               <property name="text">
-               <string>guardar</string>
+               <string>Guardar en .txt</string>
               </property>
              </widget>
+            </item>
+            <item>
+             <layout class="QVBoxLayout" name="verticalLayout_6">
+              <item>
+               <layout class="QVBoxLayout" name="verticalLayout_7"/>
+              </item>
+              <item>
+               <widget class="QLineEdit" name="lineEdit_2">
+                <property name="enabled">
+                 <bool>false</bool>
+                </property>
+                <property name="text">
+                 <string>T_Min:</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLineEdit" name="text_t_min"/>
+              </item>
+              <item>
+               <widget class="QLineEdit" name="lineEdit">
+                <property name="enabled">
+                 <bool>false</bool>
+                </property>
+                <property name="text">
+                 <string>T_Max:</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLineEdit" name="text_t_max"/>
+              </item>
+              <item>
+               <widget class="QPushButton" name="boton_area">
+                <property name="text">
+                 <string>COMPUTE (area)</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLineEdit" name="text_energy">
+                <property name="enabled">
+                 <bool>false</bool>
+                </property>
+               </widget>
+              </item>
+             </layout>
             </item>
            </layout>
           </item>
