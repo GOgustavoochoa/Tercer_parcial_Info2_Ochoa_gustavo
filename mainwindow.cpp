@@ -25,6 +25,7 @@ MainWindow::MainWindow(QWidget *parent)
     connect(ui->boton_plot, SIGNAL(clicked()), this, SLOT(ploteo()));
     connect(ui->boton_guardar, SIGNAL(clicked()), this, SLOT(guardar_prueba()));
     connect(ui->boton_area, SIGNAL(clicked()), this, SLOT(calculo_energia()));
+    connect(ui->boton_calcTiempo, SIGNAL(clicked()), this, SLOT(calculo_imagenes()));
 }
 
 MainWindow::~MainWindow()
@@ -263,4 +264,19 @@ void MainWindow::calculo_energia(){
     double energia;
     energia = integral_wvector_lim(&tiempo, &bateria, lim_inf, lim_sup);
     ui->text_energy->setText(QString::number(energia));
+}
+
+void MainWindow::calculo_imagenes(){
+    //aca faltaria verificar que x_obj no este vacio
+    double imagen;
+    double x_obj;
+    x_obj = ui->text_tiempodom->text().toDouble();
+    imagen = linealizar(&tiempo, &cordx, n_lecturas, x_obj);
+    ui->text_cordx->setText(QString::number(imagen));
+
+    imagen = linealizar(&tiempo, &cordy, n_lecturas, x_obj);
+    ui->text_cordy->setText(QString::number(imagen));
+
+    imagen = linealizar(&tiempo, &bateria, n_lecturas, x_obj);
+    ui->text_bateria->setText(QString::number(imagen));
 }

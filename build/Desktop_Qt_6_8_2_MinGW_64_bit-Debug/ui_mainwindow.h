@@ -13,10 +13,12 @@
 #include <QtWidgets/QApplication>
 #include <QtWidgets/QGridLayout>
 #include <QtWidgets/QHBoxLayout>
+#include <QtWidgets/QLabel>
 #include <QtWidgets/QLineEdit>
 #include <QtWidgets/QMainWindow>
 #include <QtWidgets/QMenuBar>
 #include <QtWidgets/QPushButton>
+#include <QtWidgets/QSpacerItem>
 #include <QtWidgets/QStatusBar>
 #include <QtWidgets/QVBoxLayout>
 #include <QtWidgets/QWidget>
@@ -38,6 +40,17 @@ public:
     QPushButton *boton_guardar;
     QVBoxLayout *verticalLayout_6;
     QVBoxLayout *verticalLayout_7;
+    QSpacerItem *verticalSpacer_2;
+    QLabel *label;
+    QLineEdit *text_tiempodom;
+    QPushButton *boton_calcTiempo;
+    QLabel *label_2;
+    QLineEdit *text_cordx;
+    QLabel *label_3;
+    QLineEdit *text_cordy;
+    QLabel *label_4;
+    QLineEdit *text_bateria;
+    QSpacerItem *verticalSpacer;
     QLineEdit *lineEdit_2;
     QLineEdit *text_t_min;
     QLineEdit *lineEdit;
@@ -89,6 +102,66 @@ public:
         verticalLayout_6->setObjectName("verticalLayout_6");
         verticalLayout_7 = new QVBoxLayout();
         verticalLayout_7->setObjectName("verticalLayout_7");
+        verticalSpacer_2 = new QSpacerItem(20, 40, QSizePolicy::Policy::Minimum, QSizePolicy::Policy::Expanding);
+
+        verticalLayout_7->addItem(verticalSpacer_2);
+
+        label = new QLabel(centralwidget);
+        label->setObjectName("label");
+        label->setEnabled(false);
+
+        verticalLayout_7->addWidget(label);
+
+        text_tiempodom = new QLineEdit(centralwidget);
+        text_tiempodom->setObjectName("text_tiempodom");
+
+        verticalLayout_7->addWidget(text_tiempodom);
+
+        boton_calcTiempo = new QPushButton(centralwidget);
+        boton_calcTiempo->setObjectName("boton_calcTiempo");
+
+        verticalLayout_7->addWidget(boton_calcTiempo);
+
+        label_2 = new QLabel(centralwidget);
+        label_2->setObjectName("label_2");
+        label_2->setEnabled(false);
+
+        verticalLayout_7->addWidget(label_2);
+
+        text_cordx = new QLineEdit(centralwidget);
+        text_cordx->setObjectName("text_cordx");
+        text_cordx->setEnabled(false);
+
+        verticalLayout_7->addWidget(text_cordx);
+
+        label_3 = new QLabel(centralwidget);
+        label_3->setObjectName("label_3");
+        label_3->setEnabled(false);
+
+        verticalLayout_7->addWidget(label_3);
+
+        text_cordy = new QLineEdit(centralwidget);
+        text_cordy->setObjectName("text_cordy");
+        text_cordy->setEnabled(false);
+
+        verticalLayout_7->addWidget(text_cordy);
+
+        label_4 = new QLabel(centralwidget);
+        label_4->setObjectName("label_4");
+        label_4->setEnabled(false);
+
+        verticalLayout_7->addWidget(label_4);
+
+        text_bateria = new QLineEdit(centralwidget);
+        text_bateria->setObjectName("text_bateria");
+        text_bateria->setEnabled(false);
+
+        verticalLayout_7->addWidget(text_bateria);
+
+        verticalSpacer = new QSpacerItem(20, 40, QSizePolicy::Policy::Minimum, QSizePolicy::Policy::Expanding);
+
+        verticalLayout_7->addItem(verticalSpacer);
+
 
         verticalLayout_6->addLayout(verticalLayout_7);
 
@@ -184,6 +257,11 @@ public:
         boton_plot->setShortcut(QCoreApplication::translate("MainWindow", "Ctrl+G", nullptr));
 #endif // QT_CONFIG(shortcut)
         boton_guardar->setText(QCoreApplication::translate("MainWindow", "Guardar en .txt", nullptr));
+        label->setText(QCoreApplication::translate("MainWindow", "TIME:", nullptr));
+        boton_calcTiempo->setText(QCoreApplication::translate("MainWindow", "Calculo de tiempo", nullptr));
+        label_2->setText(QCoreApplication::translate("MainWindow", "Cordenada X:", nullptr));
+        label_3->setText(QCoreApplication::translate("MainWindow", "Cordenada Y:", nullptr));
+        label_4->setText(QCoreApplication::translate("MainWindow", "Bateria:", nullptr));
         lineEdit_2->setText(QCoreApplication::translate("MainWindow", "T_Min:", nullptr));
         lineEdit->setText(QCoreApplication::translate("MainWindow", "T_Max:", nullptr));
         boton_area->setText(QCoreApplication::translate("MainWindow", "COMPUTE (area)", nullptr));

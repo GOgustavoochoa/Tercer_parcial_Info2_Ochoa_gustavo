@@ -33,6 +33,7 @@ public slots:
     void ploteo();
     void guardar_prueba();
     void calculo_energia();
+    void calculo_imagenes();
 
 
 private:
