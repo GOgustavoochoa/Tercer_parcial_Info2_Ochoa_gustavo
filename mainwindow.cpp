@@ -26,6 +26,9 @@ MainWindow::MainWindow(QWidget *parent)
     connect(ui->boton_guardar, SIGNAL(clicked()), this, SLOT(guardar_prueba()));
     connect(ui->boton_area, SIGNAL(clicked()), this, SLOT(calculo_energia()));
     connect(ui->boton_calcTiempo, SIGNAL(clicked()), this, SLOT(calculo_imagenes()));
+
+    reloj.start(1000);
+    connect(&reloj, SIGNAL(timeout()), this, SLOT(updates_ui()));
 }
 
 MainWindow::~MainWindow()
@@ -179,6 +182,13 @@ double MainWindow::integral_wvector_lim(QVector<double> *x_rec,
 
 ////////////////
 //slots:
+void MainWindow::updates_ui(){
+    if(bandera == 1){
+        ui->boton_plot->setEnabled(false);
+    }
+
+}
+
 void MainWindow::lectura_archivo(){
 
     FILE *file_selec = fopen("C:\\Users\\Intel\\OneDrive\\Documentos\\INFO2\\Parcial_27_11_25_Ochoa_Gustavo\\registro_dron.dat","rb");
@@ -209,10 +219,10 @@ void MainWindow::lectura_archivo(){
     }
     //
     qDebug()<<"Tamaño vectores: "<<n_lecturas;
-
-
     fclose(file_selec);
-    //conversion de float a double cuando voy a plotearlo con conversion implicita
+
+    ui->boton_plot->setEnabled(true);
+    ui->boton_guardar->setEnabled(true);
 }
 
 void MainWindow::ploteo(){
@@ -251,6 +261,9 @@ void MainWindow::ploteo(){
     ui->plot_cordx->replot();
     ui->plot_cordy->replot();
     ui->plot_bateria->replot();
+
+    //para evitar duplicaciones de las 3 funciones ya ploteadas.
+    bandera=1;
 }
 
 void MainWindow::guardar_prueba(){

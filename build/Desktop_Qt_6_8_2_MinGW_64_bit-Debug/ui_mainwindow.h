@@ -56,6 +56,7 @@ public:
     QLineEdit *lineEdit;
     QLineEdit *text_t_max;
     QPushButton *boton_area;
+    QLabel *label_5;
     QLineEdit *text_energy;
     QVBoxLayout *verticalLayout;
     QCustomPlot *plot_cordx;
@@ -90,11 +91,13 @@ public:
 
         boton_plot = new QPushButton(centralwidget);
         boton_plot->setObjectName("boton_plot");
+        boton_plot->setEnabled(false);
 
         verticalLayout_5->addWidget(boton_plot);
 
         boton_guardar = new QPushButton(centralwidget);
         boton_guardar->setObjectName("boton_guardar");
+        boton_guardar->setEnabled(false);
 
         verticalLayout_5->addWidget(boton_guardar);
 
@@ -192,6 +195,12 @@ public:
 
         verticalLayout_6->addWidget(boton_area);
 
+        label_5 = new QLabel(centralwidget);
+        label_5->setObjectName("label_5");
+        label_5->setEnabled(false);
+
+        verticalLayout_6->addWidget(label_5);
+
         text_energy = new QLineEdit(centralwidget);
         text_energy->setObjectName("text_energy");
         text_energy->setEnabled(false);
@@ -264,7 +273,8 @@ public:
         label_4->setText(QCoreApplication::translate("MainWindow", "Bateria:", nullptr));
         lineEdit_2->setText(QCoreApplication::translate("MainWindow", "T_Min:", nullptr));
         lineEdit->setText(QCoreApplication::translate("MainWindow", "T_Max:", nullptr));
-        boton_area->setText(QCoreApplication::translate("MainWindow", "COMPUTE (area)", nullptr));
+        boton_area->setText(QCoreApplication::translate("MainWindow", "COMPUTE ", nullptr));
+        label_5->setText(QCoreApplication::translate("MainWindow", "Energia bateria:", nullptr));
     } // retranslateUi
 
 };

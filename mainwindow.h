@@ -34,13 +34,16 @@ public slots:
     void guardar_prueba();
     void calculo_energia();
     void calculo_imagenes();
+    void updates_ui();
 
 
 private:
     Ui::MainWindow *ui;
     //variables del programa:
+    QTimer reloj;
     QVector<float> cordx2, cordy2, tiempo2, bateria2;
     QVector<double> cordx, cordy, tiempo, bateria;
     int n_lecturas=0;
+    int bandera=0;
 };
 #endif // MAINWINDOW_H

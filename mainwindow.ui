@@ -38,6 +38,9 @@
             </item>
             <item>
              <widget class="QPushButton" name="boton_plot">
+              <property name="enabled">
+               <bool>false</bool>
+              </property>
               <property name="text">
                <string>Graficar</string>
               </property>
@@ -48,6 +51,9 @@
             </item>
             <item>
              <widget class="QPushButton" name="boton_guardar">
+              <property name="enabled">
+               <bool>false</bool>
+              </property>
               <property name="text">
                <string>Guardar en .txt</string>
               </property>
@@ -185,7 +191,17 @@
               <item>
                <widget class="QPushButton" name="boton_area">
                 <property name="text">
-                 <string>COMPUTE (area)</string>
+                 <string>COMPUTE </string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="label_5">
+                <property name="enabled">
+                 <bool>false</bool>
+                </property>
+                <property name="text">
+                 <string>Energia bateria:</string>
                 </property>
                </widget>
               </item>
